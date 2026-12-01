@@ -8,9 +8,11 @@ configuration errors. No SaaS vendor dependency.
 adapter is the flagship product, not a port. Weigh every change against: Angular ≥ 21
 signals-first, AOT compatibility, strict CSP, corporate proxies, long-lived LTS apps.
 
-Status: alpha, all packages at `0.0.x`. Most runtime behaviour is still scaffold
-(`signIn`/`signOut` throw "Not implemented"). `// TODO Week N` comments map to the roadmap —
-keep that convention when leaving work for later.
+Status: alpha, all packages at `0.0.x`. Core implements OIDC discovery, token storage,
+`getAccessToken()` and Authorization Code + PKCE sign-in/sign-out. Refresh, multi-tab sync and
+the adapter wiring (React `initialize()`, Angular interceptor) are still scaffold — the root
+README status table is authoritative. `// TODO Week N` comments map to the roadmap — keep that
+convention when leaving work for later.
 
 ## Layout
 
@@ -46,8 +48,7 @@ pnpm changeset                   # required for any change to a publishable pack
 ```
 
 Before declaring a task done: `pnpm lint && pnpm type-check && pnpm build && pnpm test`.
-CI currently runs lint, type-check and build only (tests are commented out in `ci.yml`), so do
-not rely on CI to catch failing tests.
+CI runs lint, type-check, build and test on every push and PR to `main`.
 
 ## Architectural rules
 
