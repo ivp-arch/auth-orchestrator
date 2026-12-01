@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   ci:
-    name: Lint, Type-check, Build
+    name: Lint, Type-check, Build, Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,9 +36,8 @@ jobs:
       - name: Type-check
         run: pnpm type-check
 
-# TODO: Add later
-#      - name: Test
-#        run: pnpm test
-
       - name: Build
         run: pnpm build
+
+      - name: Test
+        run: pnpm test
